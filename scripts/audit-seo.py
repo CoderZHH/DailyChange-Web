@@ -75,7 +75,6 @@ def main():
     cli.add_argument('--directory', default='out')
     cli.add_argument('--base-path', default='')
     cli.add_argument('--origin', default='https://coderzhh.github.io')
-    cli.add_argument('--homepage-url', help='Canonical homepage when served at the hostname root')
     cli.add_argument('--report', help='Optional JSON output path')
     args = cli.parse_args()
     root = Path(args.directory).resolve()
@@ -92,15 +91,13 @@ def main():
         raise SystemExit('No exported pages found; run the production build first.')
 
     def url(route):
-        return args.homepage_url if route == '/' and args.homepage_url else origin + base + route
+        return origin + base + route
 
     def local_path(reference, source):
         parsed = urlparse(urljoin(url(source), reference))
         if parsed.scheme not in ('http', 'https') or parsed.netloc != urlparse(origin).netloc:
             return None, None
         path = unquote(parsed.path)
-        if args.homepage_url and path == urlparse(args.homepage_url).path:
-            return root, '/'
         if base and not (path == base or path.startswith(base + '/')):
             return None, None
         relative = path[len(base):] if base else path
@@ -132,6 +129,9 @@ def main():
             if not image.get('width') or not image.get('height'):
                 errors.append(f'{route}: image has no intrinsic dimensions: {image.get("src")}')
         for reference in page.references + page.share_images:
+            resolved = urlparse(urljoin(expected, reference))
+            if base and resolved.netloc == urlparse(origin).netloc and resolved.path == '/':
+                errors.append(f'{route}: link to hostname root outside the published site: {reference}')
             target, target_route = local_path(reference, route)
             if target is not None and not target.exists():
                 errors.append(f'{route}: broken local link/asset {reference}')
