@@ -1,9 +1,9 @@
 {
-  "asOfDate": "2026-11-06",
+  "asOfDate": "2026-11-07",
   "timeZone": "Asia/Shanghai",
-  "website": "https://coderzhh.github.io/DailyChange-Web/",
-  "deployedFeatureCommit": "4a6bf6397b0ad5385539293c3327ef46fdba85c8",
-  "deploymentRun": "https://github.com/CoderZHH/DailyChange-Web/actions/runs/42201520827",
+  "website": "https://coderzhh.github.io/",
+  "deployedFeatureCommit": "ce9543de46dea413ff8a266ba68216a4ef3cea76",
+  "deploymentRun": "https://github.com/CoderZHH/DailyChange-Web/actions/runs/42337959593",
   "skills": {
     "installed": true,
     "names": [
@@ -26,17 +26,32 @@
     ]
   },
   "google": {
+    "property": "https://coderzhh.github.io/",
     "verified": true,
-    "homepageState": "CRAWLED_CURRENTLY_NOT_INDEXED",
-    "lastHomepageCrawlLocal": "2026-11-06 17:25:10",
-    "crawler": "Googlebot smartphone",
-    "crawlAllowed": true,
-    "fetchSucceeded": true,
+    "homepageState": "INDEXED",
+    "homepageIndexed": true,
+    "indexingRequestAccepted": true,
+    "sitemapSubmissionAccepted": true,
     "sitemapReport": "COULD_NOT_FETCH",
-    "sitemapLiveInspection": "FETCH_SUCCEEDED",
-    "newPropertyTrafficReports": "processing",
+    "allPublicPagesIndexed": "not_verified",
+    "observationScope": "Rechecked 2026-11-07 in Search Console. Verified only the two homepage URLs in the root property; all other pages and aggregate figures are unconfirmed.",
     "impressions": null,
-    "clicks": null
+    "clicks": null,
+    "homepageInspection": "https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fcoderzhh.github.io%2F&id=8xSpIUOy9s2Gq_NxMiFXuQ",
+    "googleSelectedHomepage": "https://coderzhh.github.io/",
+    "lastHomepageCrawlLocal": "2026-11-07 00:17:34",
+    "englishHomepageIndexed": true,
+    "englishHomepageInspection": "https://search.google.com/search-console/inspect?resource_id=https%3A%2F%2Fcoderzhh.github.io%2F&id=mEedj3HfWnEUqLW3jBQZdQ",
+    "sitemapLiveInspection": "FETCH_SUCCEEDED",
+    "sitemapLiveInspectedAtLocal": "2026-11-07 12:10:31",
+    "performance24h": {
+      "reportUrl": "https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fcoderzhh.github.io%2F&last_24_hours=true&time_granularity=HOUR",
+      "reportedImpressions": 0,
+      "reportedClicks": 0,
+      "queryRows": 0,
+      "lastUpdatedLabel": "7 hours ago",
+      "limits": "Partial and delayed recent window, not proof of no public search appearance"
+    }
   },
   "indexnow": {
     "httpStatus": 202,
@@ -107,17 +122,144 @@
     "independentCoverageObtained": false
   },
   "tracking": {
-    "bingWebmasterConnected": false,
+    "bingWebmasterConnected": true,
     "appStoreAcquisitionExported": false,
     "websiteTrackingScriptsAdded": false,
     "recurringAutomationCreated": false,
-    "followUp": "Resume checks and report when the user asks"
+    "followUp": "Resume checks and report when the user asks",
+    "appStoreAcquisitionObserved": true,
+    "egoMonitoringSpace": "DailyChange 搜索监控复查"
   },
   "nextActions": [
-    "Read Google indexing and sitemap state without repeated submission",
-    "Complete Bing Webmaster login when available, then read search and AI Performance",
+    "Recheck Google sitemap report; live XML fetch already succeeded. Compare observed brand and use-case queries and do not repeatedly request indexing.",
     "Run fixed prompts in authorized fresh AI sessions; retain engine, language, market and sample counts",
     "Obtain explicit authorization before posting reviewed community drafts",
-    "Read real search queries and App Store acquisition before changing keyword priorities"
-  ]
+    "Read real search queries and App Store acquisition before changing keyword priorities",
+    "Read Bing root sitemap processing, search and AI reports after initial data preparation."
+  ],
+  "bing": {
+    "verified": true,
+    "verificationMethod": "BingSiteAuth.xml",
+    "verificationFileCommit": "77ba2b75ef1f00487b810e480cc0edc4070a1568",
+    "deploymentRun": "https://github.com/CoderZHH/DailyChange-Web/actions/runs/42231060782",
+    "sitemapSubmitted": true,
+    "sitemapState": "Processing",
+    "searchReportState": "Check back in 48 hours",
+    "aiReportAccessible": true,
+    "aiDisplayedCitations": 0,
+    "interpretation": "Newly verified and processing; not evidence of no citations across all platforms",
+    "observedAt": "2026-11-06T14:23:52.920987+00:00",
+    "site": "https://coderzhh.github.io/DailyChange-Web/",
+    "observationScope": "Previous session, not refreshed on 2026-11-07"
+  },
+  "legacyWebsite": "https://coderzhh.github.io/DailyChange-Web/",
+  "googleLegacyProject": {
+    "verified": true,
+    "homepageState": "INDEXED",
+    "lastHomepageCrawlLocal": "2026-11-06 17:25:10",
+    "crawler": "Googlebot smartphone",
+    "crawlAllowed": true,
+    "fetchSucceeded": true,
+    "sitemapReport": "COULD_NOT_FETCH",
+    "sitemapLiveInspection": "FETCH_SUCCEEDED",
+    "newPropertyTrafficReports": "processing",
+    "impressions": null,
+    "clicks": null,
+    "performance24h": {
+      "observedAt": "2026-11-06T15:17:41.091Z",
+      "reportUrl": "https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fcoderzhh.github.io%2FDailyChange-Web%2F&last_24_hours=true&time_granularity=HOUR",
+      "reportedImpressions": 0,
+      "reportedClicks": 0,
+      "queryRows": 0,
+      "limits": "Partial and delayed 24-hour report, not a full history or proof of indexing status"
+    },
+    "sitemapPublicHttpStatus": 200,
+    "indexingAggregateReport": "processing",
+    "homepageIndexed": true,
+    "homepageIndexVerifiedAt": "2026-11-06T15:23:42.859Z",
+    "allPublicPagesIndexed": "not_verified",
+    "property": "https://coderzhh.github.io/DailyChange-Web/",
+    "inspectedHomepage": "https://coderzhh.github.io/DailyChange-Web/",
+    "observationScope": "Previous session observation of legacy project URL; not refreshed on 2026-11-07"
+  },
+  "bingRoot": {
+    "observedAt": "2026-11-07T04:30:30.291Z",
+    "site": "https://coderzhh.github.io/",
+    "verified": true,
+    "method": "HTML meta tag",
+    "sitemapUrl": "https://www.bing.com/webmasters/sitemaps?siteUrl=https://coderzhh.github.io/",
+    "sitemapTail": "Skip to main content\n\n\n\n\n\n\ncoderzhh.github.io/\n\n\nHome\n\nSearch Performance\n\nAI Performance\nBETA\n\nURL Inspection\n\nSite Explorer\n\nSitemaps\nIndexNow\n\nBacklinks\n\nKeyword Research\n\nRecommendations\n\nSite Scan\nCONFIGURATION\n\nTOOLS & ENHANCEMENTS\n\nSECURITY & PRIVACY\n\n\nUser management\n\nMicrosoft Clarity\nSitemaps\nSubmit sitemap\nKnown sitemaps\n1\nSitemaps with errors\n0\nSitemaps with warnings\n0\nTotal URLs discovered\n0\nSitemap details\n\nType:All\n\n\nStatus:All\n\nDownload all\n\nselect all items\nSitemap URL\nLast submit\nLast crawl\nStatus\nURLs discovered\n\nAction\n\nhttps://coderzhh.github.io/sitemap.xml\n\n\n11/7/2026\nSubmitted\n-\nProcessing\n-\n\n1 row",
+    "aiUrl": "https://www.bing.com/webmasters/aiperformance?siteUrl=https://coderzhh.github.io/",
+    "aiExcerpt": [
+      "Citation sources: Microsoft Copilots and Partners",
+      "Total Citations",
+      "",
+      "Avg. Cited Pages",
+      "",
+      "The data shown below represents a sample of overall activity. Results may be refined as additional data is processed"
+    ],
+    "sitemapSubmitted": true,
+    "sitemapState": "Processing",
+    "aiReportAccessible": true,
+    "aiCitations": null,
+    "note": "HTML meta validation succeeded after XML verification reported inaccessible. Submission is not indexing. Bing AI report only covers Microsoft sources and partners."
+  },
+  "rootHosting": {
+    "repository": "https://github.com/CoderZHH/CoderZHH.github.io",
+    "deploymentRun": "https://github.com/CoderZHH/CoderZHH.github.io/actions/runs/42338122944",
+    "sameHomepageWithoutGateway": true,
+    "sourceRepository": "https://github.com/CoderZHH/DailyChange-Web",
+    "refresh": "Manually dispatch root pages.yml after source deployment completes",
+    "searchFaviconAppearance": "not_verified",
+    "searchSiteNameAppearance": "not_verified",
+    "homepageLinkCommit": "50bedd936e9e2a872f38d27c0f87afddb14770fc"
+  },
+  "publicRecheck20261107": {
+    "homepageHttpStatus": 200,
+    "legacyHomepageHttpStatus": 200,
+    "englishHomepageHttpStatus": 200,
+    "faviconPngHttpStatus": 200,
+    "sitemapHttpStatus": 200,
+    "sitemapUrlCount": 14,
+    "robotsAllowAll": true,
+    "rootAndLegacyHomeByteIdentical": true,
+    "homepageSha256": "6c233d603ccda370b60acbf781e3ce8c7fc1f8f810bea2c11d939142cc123d86",
+    "sameHomepage": true,
+    "publicPagesChecked": [
+      "https://coderzhh.github.io/",
+      "https://coderzhh.github.io/DailyChange-Web/",
+      "https://coderzhh.github.io/DailyChange-Web/en/"
+    ],
+    "rootBingMetaPresent": true,
+    "homeAndLanguageLinksVerified": true
+  },
+  "brandQueryObservation": {
+    "source": "User-provided classmate screenshot",
+    "typedQuery": "dailychange",
+    "rewrittenQuery": "daily change",
+    "resultsIntent": "finance",
+    "confirmed": "Query rewrite shown in screenshot",
+    "hypothesis": "Brand recognition may be weak; screenshot alone does not establish location, personalization, or indexing as the cause"
+  },
+  "brandQueryRecheck20261107": {
+    "surface": "Google web search in Ego Lite; signed out in the observed public samples, language varied; single context, not a market ranking study",
+    "queries": [
+      {
+        "query": "DailyChange",
+        "observation": "Rewritten to Daily Change; finance-heavy results"
+      },
+      {
+        "query": "DailyChange, use Search instead",
+        "observation": "App Store listing first among observed headings; official website not observed"
+      },
+      {
+        "query": "DailyChange selfie",
+        "observation": "Official English website result observed, with existing project breadcrumb; also showed automatic word split"
+      },
+      {
+        "query": "DailyChange 自拍",
+        "observation": "No matching results in this sample"
+      }
+    ]
+  }
 }
