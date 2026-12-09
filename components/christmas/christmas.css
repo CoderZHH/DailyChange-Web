@@ -1048,3 +1048,716 @@
     transform: none;
   }
 }
+
+
+/* =========================================================
+   FLOATING ANTIQUE MUSIC BOX PILL (O TANNENBAUM)
+   ========================================================= */
+.xmas-music-pill {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 190, 118, 0.42);
+  background: rgba(14, 24, 34, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f8efe0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 14px 36px rgba(8, 12, 22, 0.34), 0 0 0 1px rgba(255, 245, 220, 0.06) inset;
+  cursor: pointer;
+  transition: transform 0.38s cubic-bezier(0.22, 1.45, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.xmas-music-pill:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(238, 206, 138, 0.78);
+  box-shadow: 0 18px 40px rgba(8, 12, 22, 0.42), 0 0 24px rgba(226, 190, 118, 0.25);
+}
+
+.xmas-music-disc {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 200, 124, 0.24) 0%, rgba(236, 200, 124, 0.06) 72%);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.xmas-music-disc img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.xmas-music-pill.is-playing .xmas-music-disc img {
+  animation: xmas-disc-spin 9s linear infinite;
+}
+
+@keyframes xmas-disc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.xmas-music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 12px;
+}
+
+.xmas-music-bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #e6c278;
+  transition: height 0.25s ease;
+}
+
+.xmas-music-pill.is-playing .xmas-music-bars span:nth-child(1) {
+  animation: xmas-eq 0.9s ease-in-out infinite;
+}
+.xmas-music-pill.is-playing .xmas-music-bars span:nth-child(2) {
+  animation: xmas-eq 0.72s ease-in-out 0.18s infinite;
+}
+.xmas-music-pill.is-playing .xmas-music-bars span:nth-child(3) {
+  animation: xmas-eq 1.05s ease-in-out 0.34s infinite;
+}
+
+@keyframes xmas-eq {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+/* =========================================================
+   DRAPED FAIRY-LIGHT GARLAND + REAL STICKER POLAROID TREE
+   ========================================================= */
+.xmas-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.xmas-garland-halo {
+  fill: rgba(235, 190, 96, 0.24);
+  animation: xmas-bulb-breathe 3.4s ease-in-out infinite;
+}
+
+.xmas-garland-bulb {
+  fill: #f6d58b;
+  animation: xmas-bulb-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes xmas-bulb-breathe {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 1; }
+}
+
+.ptree-card-paper {
+  padding: 0 !important;
+  background: #fffdf8 !important;
+  border-radius: 5px !important;
+  overflow: visible;
+}
+
+.ptree-card-paper img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 632 / 768;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+}
+
+/* =========================================================
+   ACT 02 · DISNEY-MOTION TIME-SLICE POLAROID ACCORDION
+   ========================================================= */
+.xmas-slices {
+  position: relative;
+  padding: clamp(68px, 7.5vw, 112px) 0 clamp(84px, 8.5vw, 128px);
+  background: linear-gradient(180deg, #f8f2e7 0%, #f3eadc 74%, #e8dfd0 100%);
+  overflow: hidden;
+}
+
+.xmas-slices-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 24px 48px;
+  align-items: end;
+  margin-bottom: clamp(36px, 4.2vw, 56px);
+}
+
+.xmas-slices-head h2 {
+  margin: 0;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: clamp(32px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: #1f1b18;
+}
+
+.xmas-accent-inline {
+  color: var(--red-dark);
+}
+
+.xmas-slices-lede {
+  margin: 0 0 18px;
+  color: #65594e;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.xmas-slices-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.xmas-slice-nav {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d7c7b1;
+  background: #fffcf6;
+  color: #2b231d;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1.5, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+}
+
+.xmas-slice-nav:hover {
+  transform: scale(1.1);
+  border-color: var(--red-dark);
+  background: #fff;
+}
+
+.xmas-slice-readout {
+  font-size: 13px;
+  color: #5c5045;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.85);
+  border: 1px solid #e1d4c1;
+}
+
+.xmas-slice-readout strong {
+  color: var(--red-dark);
+  font-family: Georgia, serif;
+}
+
+/* Time-Slice Ribbon Container */
+.tslice-deck {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  height: clamp(340px, 35vw, 470px);
+  padding: 26px 8px 22px;
+  perspective: 1400px;
+}
+
+.tslice-card {
+  position: relative;
+  flex: var(--slice-flex, 1) 1 0%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffdf8;
+  box-shadow:
+    0 12px 26px rgba(42, 30, 18, 0.12),
+    0 0 0 1px rgba(176, 152, 122, 0.28);
+  cursor: pointer;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.94);
+  transform-origin: center bottom;
+  will-change: flex-grow, transform;
+  /* Disney 12-Principles Spring: anticipation, graceful overshoot & soft settle */
+  transition:
+    flex-grow 0.68s cubic-bezier(0.22, 1.32, 0.36, 1) var(--slice-delay, 0ms),
+    transform 0.64s cubic-bezier(0.22, 1.38, 0.36, 1) var(--slice-delay, 0ms),
+    box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s ease,
+    opacity 0.55s ease var(--enter-delay, 0ms);
+}
+
+.xmas-slices.is-entered .tslice-card {
+  opacity: 1;
+  transform: translate3d(0, var(--slice-lift, 0px), 0) rotateZ(var(--slice-tilt, 0deg)) scale(1);
+}
+
+.xmas-slices.is-entered .tslice-card.is-active {
+  transition-delay: 0ms;
+  transform: translate3d(0, -18px, 0) rotateZ(0deg) scale(1.03);
+  box-shadow:
+    0 30px 64px rgba(34, 22, 12, 0.24),
+    0 0 0 2px rgba(216, 174, 96, 0.72),
+    0 0 36px rgba(226, 186, 108, 0.28);
+}
+
+.xmas-slices.is-entered .tslice-card.is-dimmed {
+  filter: saturate(0.84) brightness(0.95);
+}
+
+.xmas-slices.is-entered .tslice-card.is-near {
+  filter: saturate(0.96) brightness(0.99);
+}
+
+.tslice-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+  display: block;
+  transition: transform 0.68s cubic-bezier(0.22, 1.25, 0.36, 1), object-fit 0.2s ease;
+}
+
+.tslice-card.is-active img {
+  object-fit: cover;
+  object-position: center center;
+  background: #fffdf8;
+  transform: scale(1);
+}
+
+/* Specular paper light sheen sweeping across when opened */
+.tslice-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(255, 252, 240, 0.42) 48%, transparent 72%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tslice-card.is-active .tslice-sheen {
+  animation: tslice-sheen-sweep 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tslice-sheen-sweep {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.tslice-pill {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 26, 36, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fbf4e8;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.32s ease, transform 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tslice-card.is-active .tslice-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tslice-pill-num {
+  color: #ebd08c;
+  font-family: Georgia, serif;
+}
+
+.xmas-slices-foot {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #827467;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   ACT 03 ENHANCEMENTS · WIDE SNOW TOWN BACKDROP & FIREWORKS
+   ========================================================= */
+.xmas-theater-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+  mask-image: radial-gradient(ellipse 84% 72% at 50% 48%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 48%, #000 18%, transparent 78%);
+}
+
+.xmas-theater-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px) saturate(1.1);
+}
+
+.xmas-firework-btn {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 198, 122, 0.45);
+  background: rgba(232, 198, 122, 0.12);
+  color: #f6e2b4;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.36s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.xmas-firework-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: rgba(232, 198, 122, 0.24);
+  box-shadow: 0 0 26px rgba(232, 198, 122, 0.3);
+}
+
+/* =========================================================
+   ACT 05 · INTERACTIVE RED WAX-SEAL 2027 LETTER
+   ========================================================= */
+.xmas-letter-band {
+  padding: clamp(72px, 8vw, 120px) 0;
+  background: linear-gradient(180deg, #f6efe4 0%, #efe5d5 100%);
+  border-top: 1px solid #e4d7c4;
+}
+
+.xmas-letter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 40px 64px;
+  align-items: center;
+}
+
+.xmas-letter-copy h2 {
+  margin: 0;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+  color: #1f1b18;
+}
+
+.xmas-letter-lede {
+  margin: 18px 0 14px;
+  color: #62564b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.xmas-letter-status {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--red-dark);
+  font-weight: 500;
+}
+
+.xmas-letter-stage {
+  display: flex;
+  justify-content: center;
+  padding: 132px 0 24px;
+}
+
+.wax-envelope {
+  position: relative;
+  width: min(100%, 440px);
+  height: 288px;
+  perspective: 1200px;
+}
+
+.wax-env-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #e7d9c3 0%, #d8c6aa 100%);
+  box-shadow: 0 26px 60px rgba(48, 34, 20, 0.16);
+}
+
+.wax-letter-sheet {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+  height: 256px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #fffdf8;
+  border: 1px solid #dfcfb6;
+  box-shadow: 0 16px 38px rgba(38, 26, 14, 0.14);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateY(0) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1.38, 0.36, 1) 0.16s,
+    opacity 0.4s ease 0.12s,
+    z-index 0s linear 0.32s;
+}
+
+.wax-envelope.is-open .wax-letter-sheet {
+  transform: translateY(-136px) scale(1.02);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.wax-sheet-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wax-sheet-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wax-sheet-to {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--red-dark);
+}
+
+.wax-sheet-date {
+  font-size: 11.5px;
+  color: #8b7b6b;
+  letter-spacing: 0.04em;
+}
+
+.wax-sheet-stamp {
+  width: 44px;
+  height: 56px;
+  padding: 3px;
+  border-radius: 5px;
+  background: #f5ede0;
+  border: 1px dashed #c8b291;
+  flex-shrink: 0;
+  transform: rotate(3deg);
+}
+
+.wax-sheet-stamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.wax-sheet-input {
+  width: 100%;
+  resize: none;
+  border: 0;
+  border-top: 1px dashed #e6d9c5;
+  border-bottom: 1px dashed #e6d9c5;
+  padding: 10px 0;
+  background: transparent;
+  color: #2f2721;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  outline: none;
+}
+
+.wax-sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wax-sheet-sign {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  color: #9e8c78;
+}
+
+.wax-seal-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 15px;
+  background: var(--red-dark);
+  color: #fffaf2;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1.5, 0.36, 1), background 0.2s ease;
+}
+
+.wax-seal-btn:hover {
+  transform: scale(1.06);
+  background: #8f1d20;
+}
+
+.wax-env-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background:
+    linear-gradient(148deg, transparent 49.6%, rgba(164, 138, 102, 0.26) 50%, #f4eadb 50.4%),
+    linear-gradient(212deg, transparent 49.6%, rgba(164, 138, 102, 0.22) 50%, #efe3d0 50.4%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wax-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, #faf3e7 0%, #ede0cc 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  box-shadow: 0 8px 20px rgba(42, 28, 16, 0.12);
+  z-index: 5;
+  pointer-events: none;
+  transition: transform 0.68s cubic-bezier(0.22, 1.25, 0.36, 1), z-index 0s linear 0.25s;
+}
+
+.wax-envelope.is-open .wax-env-flap {
+  transform: rotateX(-168deg);
+  z-index: 1;
+}
+
+.wax-seal-trigger {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.42s cubic-bezier(0.22, 1.55, 0.36, 1), opacity 0.25s ease;
+}
+
+.wax-seal-trigger img {
+  width: 82px;
+  height: 82px;
+  filter: drop-shadow(0 10px 18px rgba(96, 22, 22, 0.32));
+  transition: transform 0.38s cubic-bezier(0.22, 1.55, 0.36, 1);
+}
+
+.wax-seal-trigger:hover img {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.wax-seal-trigger:active img {
+  transform: scale(0.92);
+}
+
+.wax-seal-trigger.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+  pointer-events: none;
+}
+
+.wax-seal-tip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(28, 22, 18, 0.78);
+  color: #fcf5ea;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mobile responsiveness for new Time-Slice & Wax Letter sections */
+@media (max-width: 900px) {
+  .xmas-slices-head,
+  .xmas-letter-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .tslice-deck {
+    height: 320px;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 18px 2px 16px;
+    scroll-snap-type: x proximity;
+  }
+
+  .tslice-card {
+    flex: 0 0 54px;
+    scroll-snap-align: center;
+  }
+
+  .tslice-card.is-active {
+    flex: 0 0 248px;
+  }
+
+  .xmas-music-pill {
+    right: 14px;
+    bottom: 14px;
+    padding: 8px 13px 8px 9px;
+    font-size: 12px;
+  }
+
+  .xmas-letter-stage {
+    padding-top: 86px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tslice-card,
+  .wax-letter-sheet,
+  .wax-env-flap,
+  .xmas-music-disc img,
+  .xmas-garland-bulb,
+  .xmas-garland-halo {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

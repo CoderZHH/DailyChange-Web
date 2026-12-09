@@ -7,8 +7,11 @@ import ShinyText from "../home/react-bits/ShinyText";
 import SiteFooter from "../site/SiteFooter";
 import SiteHeader from "../site/SiteHeader";
 import ChristmasAdventShowcase from "./ChristmasAdventShowcase";
+import { ChristmasAudioProvider } from "./ChristmasAudioContext";
 import ChristmasHeroStage from "./ChristmasHeroStage";
 import ChristmasSnowTownTheater from "./ChristmasSnowTownTheater";
+import ChristmasTimeSliceGallery from "./ChristmasTimeSliceGallery";
+import ChristmasWaxLetter from "./ChristmasWaxLetter";
 import { christmasCopy } from "./christmasCopy";
 import "./christmas.css";
 
@@ -18,20 +21,26 @@ export default function ChristmasPage({ locale = "zh" }) {
   const homeHref = page(english ? "/en/" : "/");
 
   return (
-    <>
+    <ChristmasAudioProvider labelPlay={copy.audio.play} labelPause={copy.audio.pause}>
       <SiteHeader locale={locale} currentPath="/christmas/" />
-      <ClickSpark sparkColor="#e2bc72" sparkSize={11} sparkRadius={26} sparkCount={9} duration={480}>
+      <ClickSpark sparkColor="#e2bc72" sparkSize={11} sparkRadius={28} sparkCount={10} duration={500}>
         <main className={english ? "xmas-main xmas-en" : "xmas-main"}>
-          {/* ACT 01 · INTERACTIVE IVORY COVER & LIVING 15-POLAROID TREE */}
+          {/* ACT 01 · FESTIVE GARLAND, LIVING REAL-POLAROID TREE & TWIN FIREWORKS */}
           <ChristmasHeroStage copy={copy.hero} />
 
-          {/* ACT 02 · MIDNIGHT WINTER FILM (HAIRLINE CINEMA INDEX + SNOW CANVAS) */}
+          {/* ACT 02 · DISNEY-MOTION TIME-SLICE POLAROID ACCORDION (15 REAL PRINTS) */}
+          <ChristmasTimeSliceGallery copy={copy.timeSlices} locale={locale} />
+
+          {/* ACT 03 · CINEMATIC DESCENT INTO MIDNIGHT 3D SNOW TOWN & LATEST FILM */}
           <ChristmasSnowTownTheater copy={copy.snowTown} />
 
-          {/* ACT 03 · DRAGGABLE POLAROID STACK + INTERACTIVE 25-TILE ADVENT BOARD */}
+          {/* ACT 04 · 25-DAY EYE-ALIGNED ADVENT CALENDAR & POLAROID STACK */}
           <ChristmasAdventShowcase copy={copy.advent} />
 
-          {/* ACT 04 · QUIET COLOPHON WITH SHINY TEXT & MAGNET CTA */}
+          {/* ACT 05 · INTERACTIVE RED WAX-SEAL LETTER TO CHRISTMAS EVE 2027 */}
+          <ChristmasWaxLetter copy={copy.letter} />
+
+          {/* ACT 06 · WARM FESTIVE COLOPHON */}
           <section className="xmas-closing" aria-labelledby="xmas-closing-title">
             <div className="page-shell xmas-closing-inner">
               <div className="xmas-closing-icon">
@@ -57,6 +66,6 @@ export default function ChristmasPage({ locale = "zh" }) {
         </main>
       </ClickSpark>
       <SiteFooter locale={locale} />
-    </>
+    </ChristmasAudioProvider>
   );
 }

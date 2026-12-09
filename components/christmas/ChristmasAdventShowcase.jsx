@@ -4,11 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { asset } from "../../lib/paths";
 import BlurText from "../home/react-bits/BlurText";
 import PolaroidStack from "../home/react-bits/PolaroidStack";
+import { useChristmasAudio } from "./ChristmasAudioContext";
 
 const PHOTO_DAYS = Array.from({ length: 21 }, (_, i) => i + 1);
 const DOOR_DAYS = [22, 23, 24, 25];
 
 export default function ChristmasAdventShowcase({ copy }) {
+  const { playChime, playShimmer } = useChristmasAudio();
   const sectionRef = useRef(null);
   const [entered, setEntered] = useState(false);
   const [openDoors, setOpenDoors] = useState({});
@@ -41,8 +43,11 @@ export default function ChristmasAdventShowcase({ copy }) {
     setOpenDoors((prev) => {
       const willOpen = !prev[day];
       if (day === 25 && willOpen) {
+        playShimmer();
         setCelebrate(true);
         setTimeout(() => setCelebrate(false), 1200);
+      } else {
+        playChime();
       }
       return { ...prev, [day]: willOpen };
     });

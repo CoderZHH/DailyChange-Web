@@ -2,32 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 import { asset } from "../../lib/paths";
+import { useChristmasAudio } from "./ChristmasAudioContext";
 import "./christmas.css";
 
-// 5-row pyramid (1 + 2 + 3 + 4 + 5 = 15 real eye-aligned Polaroids)
+// 5-row pyramid (1 + 2 + 3 + 4 + 5 = 15 real physical Polaroid prints with real stickers & dates)
 const TREE_ROWS = [
-  [{ day: "01", rot: -1.5, date: "DEC 25", depth: 1.2 }],
+  [{ file: "paper-15.jpg", rot: -1.5, depth: 1.2 }],
   [
-    { day: "02", rot: -4.2, date: "NOV 15", depth: 1.05 },
-    { day: "03", rot: 3.8, date: "OCT 28", depth: 1.05 },
+    { file: "paper-14.jpg", rot: -4.2, depth: 1.05 },
+    { file: "paper-13.jpg", rot: 3.8, depth: 1.05 },
   ],
   [
-    { day: "04", rot: -3.5, date: "SEP 19", depth: 0.9 },
-    { day: "08", rot: 0.8, date: "AUG 07", depth: 0.9 },
-    { day: "05", rot: 4.1, date: "JUL 14", depth: 0.9 },
+    { file: "paper-12.jpg", rot: -3.5, depth: 0.9 },
+    { file: "paper-11.jpg", rot: 0.8, depth: 0.9 },
+    { file: "paper-10.jpg", rot: 4.1, depth: 0.9 },
   ],
   [
-    { day: "09", rot: -4.5, date: "JUN 21", depth: 0.72 },
-    { day: "07", rot: -1.4, date: "MAY 22", depth: 0.72 },
-    { day: "11", rot: 1.9, date: "APR 03", depth: 0.72 },
-    { day: "12", rot: 4.4, date: "MAR 18", depth: 0.72 },
+    { file: "paper-09.jpg", rot: -4.5, depth: 0.72 },
+    { file: "paper-08.jpg", rot: -1.4, depth: 0.72 },
+    { file: "paper-07.jpg", rot: 1.9, depth: 0.72 },
+    { file: "paper-06.jpg", rot: 4.4, depth: 0.72 },
   ],
   [
-    { day: "15", rot: -4.8, date: "FEB 11", depth: 0.55 },
-    { day: "13", rot: -2.1, date: "JAN 29", depth: 0.55 },
-    { day: "16", rot: 0.5, date: "JAN 14", depth: 0.55 },
-    { day: "18", rot: 2.3, date: "JAN 08", depth: 0.55 },
-    { day: "21", rot: 4.6, date: "JAN 01", depth: 0.55 },
+    { file: "paper-05.jpg", rot: -4.8, depth: 0.55 },
+    { file: "paper-04.jpg", rot: -2.1, depth: 0.55 },
+    { file: "paper-03.jpg", rot: 0.5, depth: 0.55 },
+    { file: "paper-02.jpg", rot: 2.3, depth: 0.55 },
+    { file: "paper-01.jpg", rot: 4.6, depth: 0.55 },
   ],
 ];
 
@@ -60,6 +61,7 @@ const FAIRY_BULBS = [
 ];
 
 export default function PolaroidChristmasTree({ compact = false, immediate = false, onSpark, label }) {
+  const { playShimmer, playChime } = useChristmasAudio();
   const rootRef = useRef(null);
   const [entered, setEntered] = useState(immediate);
   const [waveRow, setWaveRow] = useState(-1);
@@ -89,12 +91,17 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
     return () => io.disconnect();
   }, [immediate]);
 
-  const triggerCascade = (e) => {
-    if (onSpark) onSpark(e);
-    for (let r = 0; r < 5; r += 1) {
-      setTimeout(() => setWaveRow(r), r * 95);
+  const triggerCascade = (e, fromStar = false) => {
+    if (fromStar) {
+      playShimmer();
+    } else {
+      playChime();
     }
-    setTimeout(() => setWaveRow(-1), 720);
+    if (onSpark) onSpark(e, fromStar);
+    for (let r = 0; r < 5; r += 1) {
+      setTimeout(() => setWaveRow(r), r * 92);
+    }
+    setTimeout(() => setWaveRow(-1), 760);
   };
 
   const handlePointerMove = (e) => {
@@ -129,15 +136,15 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
         <path
           d="M 50 18 Q 36 28 38 34 T 62 35 Q 42 46 28 50 T 72 49 Q 45 62 20 67 T 80 66 Q 48 80 14 84 T 87 83"
           fill="none"
-          stroke="rgba(214, 174, 96, 0.42)"
-          strokeWidth="0.32"
+          stroke="rgba(214, 174, 96, 0.48)"
+          strokeWidth="0.34"
         />
         {FAIRY_BULBS.map((b, i) => (
           <circle
             key={i}
             cx={b.cx}
             cy={b.cy}
-            r="0.85"
+            r="0.92"
             className="ptree-bulb"
             style={{ animationDelay: b.delay }}
           />
@@ -148,7 +155,7 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
       <button
         type="button"
         className={waveRow >= 0 ? "ptree-star is-lit" : "ptree-star"}
-        onClick={triggerCascade}
+        onClick={(e) => triggerCascade(e, true)}
         aria-label="Light up the Christmas tree"
         style={{
           transform: `translate3d(${pointer.x * 14}px, ${pointer.y * 8}px, 0)`,
@@ -157,7 +164,7 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
         <img src={asset("/media/christmas/ornaments/brass-star.webp")} alt="" width="72" height="72" />
       </button>
 
-      {/* 5 Rows of real individual Polaroid prints */}
+      {/* 5 Rows of real physical Polaroid prints with stickers & dates */}
       <div className="ptree-rows">
         {TREE_ROWS.map((row, rowIdx) => (
           <div
@@ -171,52 +178,44 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
             {row.map((card, colIdx) => (
               <button
                 type="button"
-                className="ptree-card"
-                key={card.day}
-                onClick={triggerCascade}
+                className="ptree-card ptree-card-paper"
+                key={card.file}
+                onClick={(e) => triggerCascade(e, false)}
                 style={{
                   "--rot": `${card.rot}deg`,
                   "--card-delay": `${rowIdx * 90 + colIdx * 45}ms`,
                 }}
-                aria-label={card.date}
               >
-                <span className="ptree-photo">
-                  <img
-                    src={asset(`/media/christmas/days/day-${card.day}.webp`)}
-                    alt=""
-                    width="220"
-                    height="220"
-                  />
-                </span>
-                <span className="ptree-date">{card.date}</span>
+                <span className="ptree-snowcap" aria-hidden="true" />
+                <img
+                  src={asset(`/media/christmas/papers/${card.file}`)}
+                  alt=""
+                  width="632"
+                  height="768"
+                  loading={rowIdx < 2 ? "eager" : "lazy"}
+                />
               </button>
             ))}
           </div>
         ))}
       </div>
 
-      {/* Handcrafted risograph ornaments from the real DailyChange app */}
-      <div
-        className="ptree-ornaments"
-        aria-hidden="true"
-        style={{
-          transform: `translate3d(${pointer.x * 16}px, ${pointer.y * 10}px, 0)`,
-        }}
-      >
-        {ORNAMENTS.map((orn, idx) => (
+      {/* Handcrafted risograph Christmas ornaments */}
+      <div className="ptree-ornaments" aria-hidden="true">
+        {ORNAMENTS.map((orn, i) => (
           <img
-            key={idx}
+            key={i}
             src={asset(orn.src)}
             alt={orn.alt}
             width={orn.w}
             height={orn.h}
             className={orn.className}
-            style={{ animationDelay: `${idx * 0.45}s` }}
+            loading="lazy"
           />
         ))}
       </div>
 
-      {/* Minimal warm wood trunk */}
+      {/* Warm pine base & trunk */}
       <div className="ptree-trunk" aria-hidden="true" />
     </div>
   );
