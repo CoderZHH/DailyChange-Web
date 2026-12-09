@@ -32,13 +32,13 @@ const TREE_ROWS = [
 ];
 
 const ORNAMENTS = [
-  { src: "/media/christmas/ornaments/ribbon-bow.webp", className: "ptree-orn pt-bow-top", alt: "" },
-  { src: "/media/christmas/ornaments/brass-bell.webp", className: "ptree-orn pt-bell-left", alt: "" },
-  { src: "/media/christmas/ornaments/glass-bauble.webp", className: "ptree-orn pt-bauble-right", alt: "" },
-  { src: "/media/christmas/ornaments/wax-seal.webp", className: "ptree-orn pt-wax-mid", alt: "" },
-  { src: "/media/christmas/ornaments/dried-orange.webp", className: "ptree-orn pt-orange-mid", alt: "" },
-  { src: "/media/christmas/ornaments/ribbon-bow.webp", className: "ptree-orn pt-bow-bot", alt: "" },
-  { src: "/media/christmas/ornaments/brass-bell.webp", className: "ptree-orn pt-bell-bot", alt: "" },
+  { src: "/media/christmas/ornaments/ribbon-bow.webp", w: 160, h: 160, className: "ptree-orn pt-bow-top", alt: "" },
+  { src: "/media/christmas/ornaments/brass-bell.webp", w: 140, h: 140, className: "ptree-orn pt-bell-left", alt: "" },
+  { src: "/media/christmas/ornaments/glass-bauble.webp", w: 140, h: 140, className: "ptree-orn pt-bauble-right", alt: "" },
+  { src: "/media/christmas/ornaments/wax-seal.webp", w: 140, h: 140, className: "ptree-orn pt-wax-mid", alt: "" },
+  { src: "/media/christmas/ornaments/dried-orange.webp", w: 140, h: 140, className: "ptree-orn pt-orange-mid", alt: "" },
+  { src: "/media/christmas/ornaments/ribbon-bow.webp", w: 160, h: 160, className: "ptree-orn pt-bow-bot", alt: "" },
+  { src: "/media/christmas/ornaments/brass-bell.webp", w: 140, h: 140, className: "ptree-orn pt-bell-bot", alt: "" },
 ];
 
 const FAIRY_BULBS = [
@@ -208,6 +208,8 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
             key={idx}
             src={asset(orn.src)}
             alt={orn.alt}
+            width={orn.w}
+            height={orn.h}
             className={orn.className}
             style={{ animationDelay: `${idx * 0.45}s` }}
           />

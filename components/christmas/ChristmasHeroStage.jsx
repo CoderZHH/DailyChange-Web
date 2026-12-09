@@ -139,12 +139,16 @@ export default function ChristmasHeroStage({ copy }) {
       <img
         src={asset("/media/christmas/ornaments/corner-pine.webp")}
         alt=""
+        width="260"
+        height="255"
         className="xmas-corner-pine xmas-corner-pine-tl"
         aria-hidden="true"
       />
       <img
         src={asset("/media/christmas/ornaments/corner-pine.webp")}
         alt=""
+        width="260"
+        height="255"
         className="xmas-corner-pine xmas-corner-pine-br"
         aria-hidden="true"
       />
