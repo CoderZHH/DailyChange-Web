@@ -215,10 +215,6 @@ export default function ChristmasHeroStage({ copy }) {
 
       <div className="page-shell xmas-hero-grid">
         <div className="xmas-hero-copy">
-          <p className="xmas-kicker">
-            <span className="xmas-kicker-rule" aria-hidden="true" />
-            {copy.kicker}
-          </p>
           <h1 id="xmas-hero-title">
             <BlurText text={copy.title[0]} delay={38} />
             <br />
@@ -234,15 +230,11 @@ export default function ChristmasHeroStage({ copy }) {
                 {copy.primaryCta} <span aria-hidden="true">↗</span>
               </a>
             </Magnet>
-            <a className="xmas-secondary-cta" href="#time-slices">
-              {copy.secondaryCta} <span aria-hidden="true">↓</span>
-            </a>
           </div>
         </div>
 
         <div className="xmas-hero-stage">
           <PolaroidChristmasTree immediate onSpark={handleSpark} label={copy.treeAlt} />
-          <p className="xmas-spark-hint">{copy.sparkHint}</p>
         </div>
       </div>
     </section>

@@ -27,10 +27,6 @@ export default function ChristmasWaxLetter({ copy }) {
     <section className="xmas-letter-band" aria-labelledby="xmas-letter-title">
       <div className="page-shell xmas-letter-grid">
         <div className="xmas-letter-copy">
-          <p className="xmas-kicker">
-            <span className="xmas-kicker-rule" aria-hidden="true" />
-            {copy.kicker}
-          </p>
           <h2 id="xmas-letter-title">
             <BlurText text={copy.title[0]} delay={32} />
             <br />
@@ -38,10 +34,11 @@ export default function ChristmasWaxLetter({ copy }) {
               <BlurText text={copy.title[1]} delay={38} />
             </span>
           </h2>
-          <p className="xmas-letter-lede">{copy.lede}</p>
-          <p className="xmas-letter-status" aria-live="polite">
-            {opened ? copy.openedHint : sealedBack ? copy.sealedHint : copy.closedHint}
-          </p>
+          {sealedBack ? (
+            <p className="xmas-letter-status" aria-live="polite">
+              {copy.sealedToast}
+            </p>
+          ) : null}
         </div>
 
         <div className="xmas-letter-stage">
@@ -107,7 +104,6 @@ export default function ChristmasWaxLetter({ copy }) {
                 width="140"
                 height="140"
               />
-              <span className="wax-seal-tip">{copy.tapToOpen}</span>
             </button>
           </div>
         </div>

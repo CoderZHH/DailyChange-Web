@@ -5,29 +5,29 @@ import { asset } from "../../lib/paths";
 import { useChristmasAudio } from "./ChristmasAudioContext";
 import "./christmas.css";
 
-// 5-row pyramid (1 + 2 + 3 + 4 + 5 = 15 real physical Polaroid prints with real stickers & dates)
+// 5-row pyramid (1 + 2 + 3 + 4 + 5 = 15 real physical Polaroid prints sampled evenly across all 64 days of 2026)
 const TREE_ROWS = [
-  [{ file: "paper-15.jpg", rot: -1.5, depth: 1.2 }],
+  [{ file: "paper-64.jpg", rot: -1.5, depth: 1.2 }],
   [
-    { file: "paper-14.jpg", rot: -4.2, depth: 1.05 },
-    { file: "paper-13.jpg", rot: 3.8, depth: 1.05 },
+    { file: "paper-60.jpg", rot: -4.2, depth: 1.05 },
+    { file: "paper-55.jpg", rot: 3.8, depth: 1.05 },
   ],
   [
-    { file: "paper-12.jpg", rot: -3.5, depth: 0.9 },
-    { file: "paper-11.jpg", rot: 0.8, depth: 0.9 },
-    { file: "paper-10.jpg", rot: 4.1, depth: 0.9 },
+    { file: "paper-50.jpg", rot: -3.5, depth: 0.9 },
+    { file: "paper-45.jpg", rot: 0.8, depth: 0.9 },
+    { file: "paper-40.jpg", rot: 4.1, depth: 0.9 },
   ],
   [
-    { file: "paper-09.jpg", rot: -4.5, depth: 0.72 },
-    { file: "paper-08.jpg", rot: -1.4, depth: 0.72 },
-    { file: "paper-07.jpg", rot: 1.9, depth: 0.72 },
-    { file: "paper-06.jpg", rot: 4.4, depth: 0.72 },
+    { file: "paper-35.jpg", rot: -4.5, depth: 0.72 },
+    { file: "paper-30.jpg", rot: -1.4, depth: 0.72 },
+    { file: "paper-25.jpg", rot: 1.9, depth: 0.72 },
+    { file: "paper-20.jpg", rot: 4.4, depth: 0.72 },
   ],
   [
-    { file: "paper-05.jpg", rot: -4.8, depth: 0.55 },
-    { file: "paper-04.jpg", rot: -2.1, depth: 0.55 },
-    { file: "paper-03.jpg", rot: 0.5, depth: 0.55 },
-    { file: "paper-02.jpg", rot: 2.3, depth: 0.55 },
+    { file: "paper-16.jpg", rot: -4.8, depth: 0.55 },
+    { file: "paper-13.jpg", rot: -2.1, depth: 0.55 },
+    { file: "paper-10.jpg", rot: 0.5, depth: 0.55 },
+    { file: "paper-06.jpg", rot: 2.3, depth: 0.55 },
     { file: "paper-01.jpg", rot: 4.6, depth: 0.55 },
   ],
 ];
@@ -190,9 +190,9 @@ export default function PolaroidChristmasTree({ compact = false, immediate = fal
                 <img
                   src={asset(`/media/christmas/papers/${card.file}`)}
                   alt=""
-                  width="632"
-                  height="768"
-                  loading={rowIdx < 2 ? "eager" : "lazy"}
+                  width="520"
+                  height="632"
+                  loading="eager"
                 />
               </button>
             ))}

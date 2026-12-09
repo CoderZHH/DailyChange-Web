@@ -258,10 +258,6 @@ export default function ChristmasSnowTownTheater({ copy }) {
 
       <div className="page-shell xmas-theater-layout">
         <div className="xmas-theater-heading">
-          <p className="xmas-kicker xmas-kicker-gold">
-            <span className="xmas-kicker-rule" aria-hidden="true" />
-            {copy.kicker}
-          </p>
           <h2 id="xmas-theater-title">
             <BlurText text={copy.title[0]} delay={36} />
             <br />
@@ -337,7 +333,6 @@ export default function ChristmasSnowTownTheater({ copy }) {
               </video>
             </div>
           </div>
-          <p className="xmas-phone-hint">{paused ? copy.playLabel : copy.pauseLabel}</p>
         </div>
       </div>
     </section>

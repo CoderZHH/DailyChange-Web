@@ -61,7 +61,6 @@ export default function ChristmasAdventShowcase({ copy }) {
     >
       <div className="page-shell xmas-advent-grid">
         <div className="xmas-advent-copy">
-          <p className="xmas-kicker">{copy.kicker}</p>
           <h2 id="xmas-advent-title">
             <BlurText text={copy.title[0]} delay={40} />
             <br />
@@ -69,7 +68,6 @@ export default function ChristmasAdventShowcase({ copy }) {
               <BlurText text={copy.title[1]} delay={45} />
             </em>
           </h2>
-          <p className="xmas-advent-lede">{copy.lede}</p>
 
           {/* React Bits Draggable Polaroid Stack synced two-way with the 5x5 Advent board */}
           <div className="xmas-stack-row">
@@ -77,13 +75,8 @@ export default function ChristmasAdventShowcase({ copy }) {
               days={PHOTO_DAYS}
               activeDay={activePhotoDay}
               onTopChange={(day) => setActivePhotoDay(day)}
-              hint={copy.playHint}
+              hint=""
             />
-            <p className="xmas-advent-cue">
-              {lastDoor && openDoors[lastDoor]
-                ? `${copy.openedHint} ${lastDoor} ${copy.openedSuffix} · ${copy.doors[lastDoor].insideTitle}`
-                : copy.playHint}
-            </p>
           </div>
         </div>
 

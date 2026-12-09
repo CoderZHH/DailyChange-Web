@@ -1761,3 +1761,102 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =========================================================
+   REFINED VISUAL GRAVITY: FULL-BLEED 68-PHOTO TIME SLICES
+   & ZERO-CLUTTER BREATHING AFFORDANCES
+   ========================================================= */
+.xmas-slices-shell {
+  width: min(100%, 1520px);
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2.4vw, 34px);
+}
+
+.xmas-slices-head-clean {
+  text-align: center;
+  margin-bottom: clamp(28px, 3.2vw, 44px);
+}
+
+.xmas-slices-head-clean h2 {
+  margin: 0;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 58px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  color: #1f1b18;
+}
+
+.tslice-deck-full {
+  gap: 2px;
+  height: clamp(360px, 36vw, 480px);
+  padding: 28px 6px 24px;
+}
+
+.tslice-deck-full .tslice-card {
+  border-radius: 6px;
+  box-shadow:
+    0 10px 22px rgba(42, 30, 18, 0.1),
+    0 0 0 0.5px rgba(176, 152, 122, 0.28);
+  transition:
+    flex-grow 0.64s cubic-bezier(0.22, 1.32, 0.36, 1) var(--slice-delay, 0ms),
+    transform 0.62s cubic-bezier(0.22, 1.38, 0.36, 1) var(--slice-delay, 0ms),
+    border-radius 0.45s ease,
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.38s ease,
+    opacity 0.52s ease var(--enter-delay, 0ms);
+}
+
+.tslice-deck-full .tslice-card.is-active {
+  border-radius: 14px;
+}
+
+.tslice-deck-full .tslice-card img {
+  object-position: center 22%;
+}
+
+.tslice-deck-full .tslice-card.is-active img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Subtle breathing affordance on the brass star & red wax seal (no hint text needed) */
+.ptree-star img {
+  animation: xmas-star-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes xmas-star-breathe {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(226, 184, 98, 0.32)); }
+  50% { filter: drop-shadow(0 0 20px rgba(238, 198, 108, 0.78)); }
+}
+
+.wax-seal-trigger img {
+  animation: xmas-seal-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes xmas-seal-breathe {
+  0%, 100% { filter: drop-shadow(0 10px 18px rgba(120, 26, 26, 0.28)); transform: scale(1); }
+  50% { filter: drop-shadow(0 12px 26px rgba(164, 34, 34, 0.46)); transform: scale(1.045); }
+}
+
+.xmas-letter-copy .xmas-letter-status {
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .tslice-deck-full {
+    height: 316px;
+    gap: 3px;
+    overflow-x: auto;
+    padding: 18px 4px 16px;
+  }
+
+  .tslice-deck-full .tslice-card {
+    flex: 0 0 22px;
+  }
+
+  .tslice-deck-full .tslice-card.is-active {
+    flex: 0 0 250px;
+  }
+}
