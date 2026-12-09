@@ -1,0 +1,146 @@
+export const homePageCopy = {
+  zh: {
+    hero: {
+      title: ["每天自拍，", "看见自己"],
+      emphasis: "慢慢变化。",
+      description: "每天留一张自拍，DailyChange 会在 iPhone 上对齐双眼。过些日子，在日历里翻回去看，或把照片连成一段延时视频。",
+      download: "前往 App Store 下载",
+      explore: "看看时间留下的变化",
+      index: ["01 今天", "02 过去", "03 明天"],
+      artworkLabel: "DailyChange 的真实 App 界面截图",
+      note: ["给今天", "留一张。"],
+      imageAlt: "今天相纸的真实 App 截图",
+    },
+    chapters: {
+      today: {
+        label: "TODAY / 今天",
+        title: ["先把今天，", "好好留下。"],
+        description: "打开相机，拍下今天的自己。DailyChange 在本机自动对齐双眼，让每一天的自拍更容易连起来看。",
+        aside: "一张相纸，记住此刻。",
+        imageAlt: "DailyChange 今天相纸界面的真实截图",
+      },
+      past: {
+        label: "PAST / 过去",
+        title: ["日子过去了，", "故事还在。"],
+        description: "在日历与时间线里回看往日相纸。相隔许久的两张照片，会告诉你时间悄悄改变了什么。",
+        aside: "回看，是另一种发现。",
+        imageAlt: "DailyChange 过去日历与往日记录的真实截图",
+      },
+      tomorrow: {
+        label: "TOMORROW / 明天",
+        title: ["给未来的自己，", "留一封信。"],
+        description: "用 PRO 写下此刻想说的话，交给未来的某一天。等那一天到来，再读一读过去的自己。",
+        aside: "写给后来会读到的人。",
+        imageAlt: "DailyChange 写给未来自己的留言界面真实截图",
+      },
+    },
+    details: {
+      label: "更多记录方式",
+      title: ["把日子，", "过得有形状。"],
+      description: "用 PRO 制作贴纸、布置照片墙、写日记；基础功能也能导出变化视频。照片之外的记忆，也值得收藏。",
+      cards: {
+        stickers: {
+          title: "制作与使用贴纸",
+          description: "让相纸多一点只属于你的细节。",
+          imageAlt: "DailyChange 贴纸制作界面的真实截图",
+        },
+        photoWall: {
+          title: "布置照片墙",
+          description: "把喜欢的瞬间放在一起，慢慢铺满。",
+          imageAlt: "DailyChange 照片墙的真实截图",
+        },
+        diary: {
+          title: "写一页日记",
+          description: "把照片没有说完的故事写下来。",
+          imageAlt: "DailyChange 日记界面的真实截图",
+        },
+        video: {
+          title: "导出变化视频",
+          description: "让一张张照片，连成看得见的时间。",
+          imageAlt: "DailyChange 变化视频导出界面的真实截图",
+        },
+      },
+    },
+    closing: {
+      title: ["未来的你，", "会感谢今天", "留下这一张。"],
+      description: "DailyChange 在 iPhone 上，陪你认真收藏每一天。",
+      imageAlt: "DailyChange App 图标",
+      tagline: "每天一张 · 个人记录 App",
+      download: "在 App Store 下载",
+      availability: "iPhone App · 实际可用地区以你的 App Store 为准。",
+    },
+  },
+  en: {
+    hero: {
+      title: ["One selfie a day.", "See how time "],
+      emphasis: "changes you.",
+      description: "Keep one selfie a day. DailyChange lines up your eyes on your iPhone. When the days add up, flip back through your photo calendar or watch them as a timelapse.",
+      download: "Download on the App Store",
+      explore: "See the little changes",
+      index: ["01 Today", "02 Past", "03 Tomorrow"],
+      artworkLabel: "Actual DailyChange screenshots, shown in Chinese",
+      note: ["Keep", "today."],
+      imageAlt: "Today’s photo in DailyChange (Chinese interface)",
+      screenshotNote: "Screenshots show the App’s Chinese interface.",
+    },
+    chapters: {
+      today: {
+        label: "TODAY",
+        title: ["Keep today", "close."],
+        description: "Take a photo for today. Add a note to your photo print, so there’s room for the feelings outside the frame.",
+        aside: "One photo print. One moment kept.",
+        imageAlt: "DailyChange Today photo print (Chinese interface)",
+      },
+      past: {
+        label: "PAST",
+        title: ["The days pass.", "The story stays."],
+        description: "Revisit past photo prints in your calendar and timeline. Two photos taken far apart can reveal the changes you never noticed along the way.",
+        aside: "Look back. Find something new.",
+        imageAlt: "DailyChange calendar and past records (Chinese interface)",
+      },
+      tomorrow: {
+        label: "TOMORROW",
+        title: ["Dear future me,", "a letter for you."],
+        description: "Write what’s on your mind and leave it for a day in the future. When that day arrives, hear from the person you were.",
+        aside: "A little of today, sent ahead.",
+        imageAlt: "DailyChange letter to your future self (Chinese interface)",
+      },
+    },
+    details: {
+      label: "MAKE IT YOURS",
+      title: ["Give your days", "a little shape."],
+      description: "A little decorating. A little writing. The memories beyond the photo deserve a place, too.",
+      cards: {
+        stickers: {
+          title: "Make and use stickers",
+          description: "Give your photo prints a touch that’s yours.",
+          imageAlt: "DailyChange sticker creation (Chinese interface)",
+        },
+        photoWall: {
+          title: "Build a photo wall",
+          description: "Bring your favorite moments together, one by one.",
+          imageAlt: "DailyChange photo wall (Chinese interface)",
+        },
+        diary: {
+          title: "Write a diary entry",
+          description: "Write the part of the story a photo can’t tell.",
+          imageAlt: "DailyChange diary (Chinese interface)",
+        },
+        video: {
+          title: "Export a change video",
+          description: "Turn your photos into a video of change over time.",
+          imageAlt: "DailyChange change video export (Chinese interface)",
+        },
+      },
+      availability: "Print notes, future letters, sticker creation, photo walls, and diary features require PRO. Video export is included in Basic.",
+    },
+    closing: {
+      title: ["Your future self", "will be glad", "you kept today."],
+      description: "DailyChange for iPhone. A place for the days you want to keep.",
+      imageAlt: "DailyChange app icon",
+      tagline: "One photo a day · A personal journal",
+      download: "Download on the App Store",
+      availability: "iPhone app · Availability depends on your App Store region.",
+    },
+  },
+};

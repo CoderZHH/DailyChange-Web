@@ -1,10 +1,10 @@
-import SiteHeader from "./SiteHeader";
-import SiteFooter from "./SiteFooter";
-import { appEntityId, JsonLd } from "./StructuredData";
+import SiteHeader from "../site/SiteHeader";
+import SiteFooter from "../site/SiteFooter";
+import { appEntityId, JsonLd } from "../site/StructuredData";
 import { GuideLinks } from "./GuidePages";
-import { absoluteUrl } from "../lib/localeMetadata";
-import { page } from "../lib/paths";
-import { appStoreId, appStoreListings, appStoreUrl } from "../lib/appStore";
+import { absoluteUrl } from "../../lib/localeMetadata";
+import { page } from "../../lib/paths";
+import { appStoreId, appStoreListings, appStoreUrl } from "../../lib/appStore";
 
 const copy = {
   zh: {

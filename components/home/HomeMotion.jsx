@@ -28,9 +28,6 @@ export default function HomeMotion() {
         gsap.from(section.querySelectorAll(".chapter-heading, .chapter-copy > p, .chapter-aside"), { y: 35, opacity: 0, stagger: .14, duration: .9, ease: "power2.out", scrollTrigger: { trigger: section, start: "top 72%", once: true } });
         gsap.fromTo(section.querySelector(".chapter-screen"), { y: narrow ? 35 : 90, rotate: -3 }, { y: narrow ? -25 : -75, rotate: 3, ease: "none", scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1.1 } });
       });
-      gsap.utils.toArray(".detail-card").forEach((card, i) => {
-        gsap.from(card, { y: 65, opacity: 0, rotation: i % 2 ? 3 : -3, duration: 1, delay: (i % (narrow ? 2 : 4)) * .1, ease: "power3.out", scrollTrigger: { trigger: card, start: "top 94%", once: true } });
-      });
       gsap.from(".closing-card", { y: 70, rotation: 5, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".closing-card", start: "top 92%", once: true } });
       gsap.to(progressRef.current, { scaleX: 1, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .2 } });
       const refresh = () => ScrollTrigger.refresh();

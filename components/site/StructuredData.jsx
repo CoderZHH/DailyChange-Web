@@ -1,5 +1,5 @@
-import { absoluteUrl } from "../lib/localeMetadata";
-import { appStoreId, appStoreListings, appStoreUrl } from "../lib/appStore";
+import { absoluteUrl } from "../../lib/localeMetadata";
+import { appStoreId, appStoreListings, appStoreUrl } from "../../lib/appStore";
 
 export function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;

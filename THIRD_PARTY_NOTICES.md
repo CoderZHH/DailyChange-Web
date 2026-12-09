@@ -1,9 +1,15 @@
 # React Bits
 
-ScrollFloat and TiltedCard in `components/react-bits/` are adapted from React Bits by David Haz. Source reviewed on 2026-09-26:
+ScrollFloat, TiltedCard, BlurText, ClickSpark, Magnet, ShinyText, PolaroidStack (Stack), and BounceFeatureCards (Bounce Cards) in `components/home/react-bits/` are adapted from React Bits by David Haz. Sources reviewed on 2026-09-26 and 2026-12-09:
 
 - https://reactbits.dev/text-animations/scroll-float
+- https://reactbits.dev/text-animations/blur-text
+- https://reactbits.dev/text-animations/shiny-text
 - https://reactbits.dev/components/tilted-card
+- https://reactbits.dev/components/stack
+- https://reactbits.dev/components/bounce-cards
+- https://reactbits.dev/animations/click-spark
+- https://reactbits.dev/animations/magnet
 - https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md
 
 Changes: support server-rendered text and semantic labels, responsive child content, reduced motion, effect cleanup, and a quieter tilt amplitude. The time ribbon and other page choreography are custom implementations.

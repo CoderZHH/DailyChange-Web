@@ -1,11 +1,11 @@
-import { appImage } from "../lib/imageAssets";
-import SiteHeader from "./SiteHeader";
-import SiteFooter from "./SiteFooter";
-import { JsonLd } from "./StructuredData";
-import { guides, guideIndexCopy } from "../lib/guides";
-import { absoluteUrl } from "../lib/localeMetadata";
-import { page } from "../lib/paths";
-import { appStoreUrl } from "../lib/appStore";
+import { appImage } from "../../lib/imageAssets";
+import SiteHeader from "../site/SiteHeader";
+import SiteFooter from "../site/SiteFooter";
+import { JsonLd } from "../site/StructuredData";
+import { guides, guideIndexCopy } from "../../lib/guides";
+import { absoluteUrl } from "../../lib/localeMetadata";
+import { page } from "../../lib/paths";
+import { appStoreUrl } from "../../lib/appStore";
 
 export function GuideLinks({ locale = "zh" }) {
   const prefix = locale === "en" ? "/en" : "";

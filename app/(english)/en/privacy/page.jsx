@@ -1,7 +1,7 @@
 import { appStoreUrl } from "../../../../lib/appStore";
 import { localeMetadata } from "../../../../lib/localeMetadata";
-import SiteFooter from "../../../../components/SiteFooter";
-import SiteHeader from "../../../../components/SiteHeader";
+import SiteFooter from "../../../../components/site/SiteFooter";
+import SiteHeader from "../../../../components/site/SiteHeader";
 
 export const metadata = {
   ...localeMetadata("/privacy/", "en"),

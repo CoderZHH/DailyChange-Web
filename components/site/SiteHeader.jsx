@@ -1,5 +1,5 @@
-import { asset, page } from "../lib/paths";
-import { appStoreUrl } from "../lib/appStore";
+import { asset, page } from "../../lib/paths";
+import { appStoreUrl } from "../../lib/appStore";
 
 export default function SiteHeader({ locale = "zh", currentPath = "/" }) {
   const english = locale === "en";
@@ -12,6 +12,12 @@ export default function SiteHeader({ locale = "zh", currentPath = "/" }) {
           <span>DailyChange</span>
         </a>
         <nav className="primary-nav" aria-label={english ? "Main navigation" : "主导航"}>
+          <a
+            className={currentPath === "/christmas/" ? "nav-holiday is-current" : "nav-holiday"}
+            href={page(`${prefix}/christmas/`)}
+          >
+            <span aria-hidden="true">✦</span> {english ? "Holiday" : "圣诞特辑"}
+          </a>
           <a href={page(`${prefix}/#experience`)}>{english ? "Explore" : "产品体验"}</a>
           <a href={page(`${prefix}/support/`)}>{english ? "Support" : "帮助与反馈"}</a>
           <a href={page(`${prefix}/privacy/`)}>{english ? "Privacy" : "隐私政策"}</a>

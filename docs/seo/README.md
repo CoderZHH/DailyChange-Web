@@ -1,21 +1,38 @@
 # SEO / GEO 工作记录
 
-产品定位见根目录 [product-marketing-context.md](../../product-marketing-context.md)。
+[站点维护手册](../maintenance.md#构建与发布)提供发布检查命令。[产品营销上下文](../product-marketing-context.md)记录官网用语及产品边界。
 
-- [roadmap.md](roadmap.md)：路线、完成项、未解决问题及下一步验收条件。
-- [performance-baseline.json](performance-baseline.json)、[pagespeed-before.txt](pagespeed-before.txt)：Google 手机实验室性能基线；没有真实用户 CrUX 数据。
-- [performance-after.json](performance-after.json)、[pagespeed-after.txt](pagespeed-after.txt)：上线后的同条件手机复测。
-- [technical-audit.json](technical-audit.json)：14页导出检查的结果与范围。
-- [google-index-observation.json](google-index-observation.json)：Google 正式抓取成功但尚未索引的原始观察。
-- [indexnow-receipt.json](indexnow-receipt.json)：参与引擎收到14页通知，202验证待处理，不等同收录。
-- [asset-savings.json](asset-savings.json)：真实文件体积对比，不等于加载时间的同幅下降。
-- [ai-baseline.json](ai-baseline.json)：匿名 AI 查询实际结果；要求登录时记为未测。
-- [prompt-portfolio.csv](prompt-portfolio.csv)：固定中英文问题组合，区分品牌、需求、风险、价格与负对照。
-- [skills-source.json](skills-source.json)：已安装技能的来源与固定版本。
-- [distribution-drafts.md](distribution-drafts.md)：站外介绍稿，未对外发布。
+## 路线与取样
 
-发布前运行生产构建与 `python3 scripts/audit-seo.py --base-path /DailyChange-Web`。Google Search Console 的“请求已接受”、站点地图的“读取成功”、页面的“已编入索引”和真正的搜索展示分别记录。
+- [路线和验收](roadmap.md)记录阶段目标、最初测量和后续核对方式。
+- [中英文查询组合](prompt-portfolio.csv)覆盖品牌、用途、风险和价格问题，并保留对照样本。
+- [站外介绍草稿](distribution-drafts.md)供后续分发准备。
 
-IndexNow 使用根目录 `config/indexnow.json` 指定的公开网站所有权验证文件。项目路径验证只覆盖本项目，不能拿它提交同域其他项目。上线并核实文件可访问后，运行 `python3 scripts/submit-indexnow.py --url <实际改变的完整URL> --submit --output /private/tmp/indexnow-receipt.json`；有多页时重复 `--url`。只有全站确实更新时使用 `--all`。不带 `--submit` 只检查请求，不发通知。200 仅代表已接受，202 代表收到且验证待处理，都不代表已收录。依据：[官方协议](https://www.indexnow.org/documentation)。
+## 历史证据
 
-后续按产品方选择，在再次询问时复查并更新记录；没有设置周期自动任务。站内检查会在每次 GitHub Pages 发布时执行。
+这些文件记录测量当时的日期、地址与结果。核实当前状态时以对应后台为准。
+
+| 范围 | 记录 |
+| --- | --- |
+| 汇总和来源 | [状态快照](evidence/status.json)、[产品事实核对](evidence/app-facts.json)、[技能版本](evidence/skills-source.json) |
+| 构建与体积 | [静态导出审计](evidence/technical-audit.json)、[资源体积](evidence/asset-savings.json) |
+| 手机性能 | [基线](evidence/performance-baseline.json)、[复测](evidence/performance-after.json)、PageSpeed [原始基线](evidence/pagespeed-before.txt)与[原始复测](evidence/pagespeed-after.txt) |
+| 搜索平台 | [Google 网页检查](evidence/google-index-observation.json)、[Bing 观察](evidence/bing-webmaster-observation.json)、[IndexNow 回执](evidence/indexnow-receipt.json) |
+| AI 查询 | [匿名查询基线](evidence/ai-baseline.json) |
+
+## 搜索平台
+
+- Google Search Console 使用官网 URL 前缀 `https://coderzhh.github.io/DailyChange-Web/`，提交该路径下的 `sitemap.xml`。按页面分别记录抓取请求、站点地图处理、实际索引、展示和点击。
+- Bing Webmaster Tools 可使用已验证的 Search Console 属性导入，或独立验证。Bing AI Performance 的数据只覆盖其支持的 AI 产品。
+- GitHub Pages 项目站位于域名的子路径。有效的 `robots.txt` 位于域名根目录，本项目不控制该位置。
+- 记录地区、语言、日期范围和有效样本数。将未测、后台暂无数据和实测为零分别记录。PageSpeed 单次实验室分数用于性能排查。
+
+### IndexNow
+
+[站点配置](../../config/indexnow.json)指定项目的公开验证文件。先部署并核实验证文件可访问，再对实际修改的页面运行：
+
+```sh
+python3 scripts/submit-indexnow.py --url <完整URL> --submit --output /private/tmp/indexnow-receipt.json
+```
+
+多页可以重复传入 `--url`。全站更新时可用 `--all`。省略 `--submit` 可在本地验证 URL。HTTP 200 表示已接受，202 表示已收到、等待所有权验证。参与引擎的实际收录状态需在各搜索后台核实。协议细节见 [IndexNow 文档](https://www.indexnow.org/documentation)。

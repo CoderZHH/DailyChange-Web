@@ -1,5 +1,5 @@
-import { asset, page } from "../lib/paths";
-import { appStoreUrl } from "../lib/appStore";
+import { asset, page } from "../../lib/paths";
+import { appStoreUrl } from "../../lib/appStore";
 
 export default function SiteFooter({ locale = "zh" }) {
   const english = locale === "en";
@@ -14,6 +14,7 @@ export default function SiteFooter({ locale = "zh" }) {
         <nav aria-label={english ? "Footer navigation" : "页脚导航"}>
           <a href={appStoreUrl}>{english ? "App Store" : "App Store 下载"}</a>
           <a href={page(`${prefix}/`)}>{english ? "Home" : "首页"}</a>
+          <a href={page(`${prefix}/christmas/`)}>{english ? "Holiday 2026" : "2026 圣诞特辑"}</a>
           <a href={page(`${prefix}/about/`)}>{english ? "About" : "关于 DailyChange"}</a>
           <a href={page(`${prefix}/guides/`)}>{english ? "Guides" : "使用指南"}</a>
           <a href={page(`${prefix}/support/`)}>{english ? "Support" : "帮助与反馈"}</a>

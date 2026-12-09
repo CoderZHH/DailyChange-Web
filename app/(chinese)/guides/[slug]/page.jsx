@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { GuideArticle } from "../../../../components/GuidePages";
+import { GuideArticle } from "../../../../components/content/GuidePages";
 import { guides } from "../../../../lib/guides";
 import { localeMetadata } from "../../../../lib/localeMetadata";
 export const dynamicParams = false;

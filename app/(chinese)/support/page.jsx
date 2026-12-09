@@ -1,7 +1,7 @@
 import { productQuestions } from "../../../lib/productQuestions";
 import { localeMetadata } from "../../../lib/localeMetadata";
-import SiteFooter from "../../../components/SiteFooter";
-import SiteHeader from "../../../components/SiteHeader";
+import SiteFooter from "../../../components/site/SiteFooter";
+import SiteHeader from "../../../components/site/SiteHeader";
 import { page } from "../../../lib/paths";
 
 export const metadata = localeMetadata("/support/", "zh");

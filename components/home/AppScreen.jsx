@@ -1,4 +1,4 @@
-import { appImage } from "../lib/imageAssets";
+import { appImage } from "../../lib/imageAssets";
 
 export default function AppScreen({ src, alt, className = "" }) {
   return (

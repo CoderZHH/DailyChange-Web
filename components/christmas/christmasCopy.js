@@ -1,0 +1,108 @@
+export const christmasCopy = {
+  zh: {
+    meta: {
+      title: "2026 圣诞特辑｜把一整年的自己，点亮成一棵圣诞树 · DailyChange",
+      description:
+        "DailyChange 2026 圣诞特辑：把每天留下的自拍、日记与未来信，在冬夜雪镇里点亮成一棵发光的拍立得圣诞树。",
+      ogImage: "/media/christmas/share-zh.jpg",
+    },
+    hero: {
+      kicker: "CHRISTMAS 2026",
+      title: ["把一整年的自己，", "点亮成一棵圣诞树。"],
+      lede: "这一年的日常，在冬天有了新的样子。",
+      primaryCta: "下载 DailyChange",
+      secondaryCta: "观看冬日回顾",
+      treeAlt: "DailyChange 真实每日自拍拼成的圣诞拍立得回忆树",
+      sparkHint: "轻点树顶星光或照片，点亮这一年",
+    },
+    snowTown: {
+      kicker: "WINTER FILM",
+      title: ["走过下雪的小镇，", "重逢这一年的自己。"],
+      playLabel: "点击影片继续播放",
+      pauseLabel: "点击影片暂停",
+      videoLabel: "DailyChange 圣诞年度回顾实机影片",
+      chapters: [
+        { id: "opening", time: 0.0, end: 7.2, label: "01", title: "2026 开场" },
+        { id: "letters", time: 7.2, end: 12.9, label: "02", title: "日记与信" },
+        { id: "town", time: 12.9, end: 16.6, label: "03", title: "冬日雪镇" },
+        { id: "tree", time: 16.6, end: 19.1, label: "04", title: "点亮圣诞树" },
+      ],
+    },
+    advent: {
+      kicker: "ADVENT CALENDAR",
+      title: ["25 个日子，", "同一双眼睛。"],
+      lede: "季节与光线在变，视线始终落在同一条线上。",
+      playHint: "拖拽或轻点左侧拍立得甩牌，也可以翻开 22 – 25 号纸门。",
+      openedHint: "已拆开第",
+      openedSuffix: "格",
+      flipPlay: "继续翻阅",
+      flipPause: "暂停翻阅",
+      gridAlt: "由 21 张真实双眼对齐自拍与 4 枚圣诞倒数卡片组成的 5×5 圣诞倒数日历",
+      doors: {
+        22: { tone: "crimson", label: "22", insideTitle: "冬至", insideNote: "夜最长，光最暖" },
+        23: { tone: "spruce", label: "23", insideTitle: "雪夜", insideNote: "小镇开始亮灯" },
+        24: { tone: "crimson", label: "24", insideTitle: "平安夜", insideNote: "寄给明年一封信" },
+        25: { tone: "star", label: "25", insideTitle: "圣诞快乐", insideNote: "点亮你的 2026" },
+      },
+    },
+    closing: {
+      title: ["这一年很长，", "但也不过 365 次按下快门。"],
+      primaryCta: "前往 App Store",
+      secondaryCta: "返回首页",
+      iconAlt: "DailyChange App 图标",
+    },
+  },
+  en: {
+    meta: {
+      title: "Christmas 2026 | A Year of You, Lit Up Like a Tree · DailyChange",
+      description:
+        "DailyChange Christmas 2026: gather a year of daily selfies, diary pages, and letters inside a snowy winter town.",
+      ogImage: "/media/christmas/share-en.jpg",
+    },
+    hero: {
+      kicker: "CHRISTMAS 2026",
+      title: ["A year of you,", "lit up like a tree."],
+      lede: "Every quiet frame from this year, gathered for winter.",
+      primaryCta: "Download DailyChange",
+      secondaryCta: "Watch the film",
+      treeAlt: "Christmas memory tree built from real DailyChange Polaroid selfies",
+      sparkHint: "Tap the star or any print to light up the tree",
+    },
+    snowTown: {
+      kicker: "WINTER FILM",
+      title: ["Walk a snowy street.", "Meet your year again."],
+      playLabel: "Click film to play",
+      pauseLabel: "Click film to pause",
+      videoLabel: "DailyChange Christmas recap real iPhone film",
+      chapters: [
+        { id: "opening", time: 0.0, end: 7.2, label: "01", title: "2026" },
+        { id: "letters", time: 7.2, end: 12.9, label: "02", title: "Diary & Mail" },
+        { id: "town", time: 12.9, end: 16.6, label: "03", title: "Snow Town" },
+        { id: "tree", time: 16.6, end: 19.1, label: "04", title: "The Tree" },
+      ],
+    },
+    advent: {
+      kicker: "ADVENT CALENDAR",
+      title: ["25 days.", "One horizon."],
+      lede: "Light and seasons shift. Your gaze never moves.",
+      playHint: "Drag or flick the Polaroid stack, or flip open doors 22 – 25.",
+      openedHint: "Opened day",
+      openedSuffix: "",
+      flipPlay: "Resume flip",
+      flipPause: "Pause flip",
+      gridAlt: "5x5 Christmas advent calendar built from 21 eye-aligned real selfies",
+      doors: {
+        22: { tone: "crimson", label: "22", insideTitle: "Solstice", insideNote: "Warmest light" },
+        23: { tone: "spruce", label: "23", insideTitle: "Snowfall", insideNote: "Town lights up" },
+        24: { tone: "crimson", label: "24", insideTitle: "Eve", insideNote: "Seal a letter" },
+        25: { tone: "star", label: "25", insideTitle: "Merry", insideNote: "Your 2026 tree" },
+      },
+    },
+    closing: {
+      title: ["A year feels long—", "until you see it in 365 frames."],
+      primaryCta: "Download on App Store",
+      secondaryCta: "Back to Home",
+      iconAlt: "DailyChange app icon",
+    },
+  },
+};
